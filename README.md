@@ -96,7 +96,7 @@ Hanya web, tanpa menjalankan API terpisah: `streamlit run streamlit_app.py`. API
 
 ## ☁️ Deploy ke Streamlit Community Cloud
 
-Demo online: [ISI: tautan *.streamlit.app]
+Demo online: https://fatabayyanu.streamlit.app/
 
 1. Buka https://share.streamlit.io, login dengan GitHub, lalu pilih **Create app → Deploy a public app from GitHub**.
 2. Isi **Repository** dengan repo ini, **Branch** `main`, dan **Main file path** `streamlit_app.py`.
