@@ -1,0 +1,330 @@
+% =====================================================================
+%  LAPORAN ILMIAH TUGAS BESAR ICT DAN ISLAM — TOPIK C
+%  Kompilasi: XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX) karena ada teks Arab.
+%  Teks MERAH = placeholder yang WAJIB diganti hasil eksperimen/verifikasi nyata.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.15]{Amiri}
+\TeXXeTstate=1
+\newcommand{\ar}[1]{{\arabicfont\beginR #1\endR}}
+\newcommand{\isi}[1]{\textcolor{red}{[#1]}}
+\newcommand{\gambar}[3]{%
+  \begin{figure}[t]\centering
+  \IfFileExists{#1}{\includegraphics[width=\columnwidth]{#1}}%
+  {\fbox{\parbox{0.9\columnwidth}{\centering\vspace{1.5cm}\isi{Gambar: #1}\vspace{1.5cm}}}}
+  \caption{#2}\label{#3}\end{figure}}
+
+\begin{document}
+
+\title{Fatabayyanu: Perangkat Lunak Deteksi Deepfake dan Media Manipulasi Berbasis Prinsip Tabayyun untuk Perlindungan Kehormatan (\textit{Hifz al-'Irdh})}
+
+\author{
+\IEEEauthorblockN{Radit, Raflhy, Raihan}
+\IEEEauthorblockA{Program Studi Teknik Informatika, \isi{Fakultas}, \isi{Universitas}\\
+\isi{Kota}, Indonesia\\
+\isi{email Radit}, \isi{email Raflhy}, \isi{email Raihan}}
+}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+Penyebaran media sintetis (\textit{deepfake}) berupa foto, kloning suara, dan video yang mencatut tokoh dakwah berpotensi memicu fitnah, \textit{namimah}, dan pembunuhan karakter digital. Sebagian besar detektor deepfake yang ada memberikan keluaran biner ``asli/palsu'' tanpa mempertimbangkan dampak etis dari kesalahan prediksi. Penelitian ini mengembangkan \textit{Fatabayyanu}, sebuah bot verifikasi interaktif (Telegram dan Web) yang menganalisis citra, audio, dan video menggunakan model \textit{Vision Transformer} dan wav2vec~2.0 pralatih, \textit{Error Level Analysis}, serta ekstraksi metadata forensik, dan menyediakan tautan penelusuran fakta otomatis. Kontribusi utama penelitian adalah \textit{Tabayyun Engine}, yaitu mekanisme pengambilan keputusan yang menerjemahkan QS.~Al-Hujurat:~6 dan kaidah fikih \textit{al-yaqin la yuzalu bisy-syakk} ke dalam fusi skor berbobot, kalibrasi \textit{temperature scaling}, dan ambang batas \textit{cost-sensitive} yang menghasilkan tiga tingkat verdict tanpa vonis mutlak. Prinsip \textit{Hifz al-'Irdh} diimplementasikan melalui persetujuan eksplisit, penghapusan media otomatis, anonimisasi pengguna, serta penolakan fitur identifikasi orang. Hasil evaluasi pada \isi{nama dataset} menunjukkan ROC-AUC sebesar \isi{x}, EER \isi{x}, dan tingkat salah tuduh (media asli yang diberi verdict indikasi kuat) sebesar \isi{x}\%. Seluruh prinsip etika diverifikasi melalui \isi{n} pengujian otomatis dengan cakupan kode \isi{x}\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+deepfake, deteksi media sintetis, tabayyun, maqashid syariah, hifz al-'irdh, kalibrasi, etika AI
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Pendahuluan}
+
+Kemajuan model generatif seperti \textit{Generative Adversarial Network} (GAN), model difusi, dan sintesis suara neural membuat pembuatan media palsu yang meyakinkan semakin mudah dan murah \cite{tolosana2020, mirsky2021}. Di Indonesia, media semacam ini beredar terutama melalui aplikasi pesan instan seperti WhatsApp dan Telegram. Pada platform tersebut, konten diteruskan secara berantai tanpa konteks dan tanpa metadata asli. Salah satu sasaran yang rentan adalah tokoh agama dan dai: potongan ceramah hasil kloning suara atau foto hasil \textit{face-swap} dapat merusak kehormatan seseorang dalam hitungan jam \isi{tambahkan 1--2 contoh kasus nyata beserta sumber berita/laporan Mafindo yang terverifikasi}.
+
+Islam memberikan kerangka normatif yang jelas untuk menghadapi fenomena ini. QS.~Al-Hujurat:~6 memerintahkan orang beriman untuk melakukan \textit{tabayyun}, yaitu meneliti kebenaran berita sebelum bertindak, agar tidak mencelakakan suatu kaum karena ketidaktahuan. Peristiwa \textit{haditsul ifki} dalam QS.~An-Nur:~11--19 menunjukkan betapa besar mudarat penyebaran tuduhan tanpa bukti terhadap kehormatan seseorang. Dalam kerangka \textit{Maqashid Syariah}, perlindungan kehormatan (\textit{Hifz al-'Irdh}) merupakan salah satu tujuan pokok syariat \cite{auda2008}.
+
+Namun, teknologi pendeteksi pun dapat menimbulkan mudarat. Detektor yang memberi label ``PALSU'' secara keliru pada media asli justru menjadi sumber fitnah baru. Detektor yang menyimpan wajah dan suara pengguna berpotensi melanggar privasi. Oleh karena itu, penelitian ini tidak hanya berupaya mendeteksi manipulasi, tetapi juga merancang \emph{cara sistem menyampaikan hasil} agar sejalan dengan adab tabayyun.
+
+\textbf{Rumusan masalah} penelitian ini adalah:
+\begin{enumerate}
+\item Bagaimana membangun sistem verifikasi multimodal (citra, audio, video) yang dapat diakses masyarakat melalui kanal pesan instan?
+\item Bagaimana menerjemahkan prinsip tabayyun dan \textit{Hifz al-'Irdh} menjadi mekanisme komputasional yang eksplisit dan dapat diuji?
+\item Seberapa baik kinerja sistem, khususnya dalam menekan kesalahan menuduh media asli sebagai manipulasi?
+\end{enumerate}
+
+\textbf{Kontribusi} penelitian ini meliputi: (1) arsitektur bot verifikasi multimodal sumber terbuka; (2) \textit{Tabayyun Engine} dengan tiga tingkat verdict, kalibrasi, dan ambang \textit{cost-sensitive}; (3) mekanisme privasi dan anti-penyebaran yang diverifikasi melalui pengujian otomatis; dan (4) \textit{traceability matrix} yang menghubungkan dalil syar'i dengan kebutuhan, kode, dan kasus uji.
+
+% ---------------------------------------------------------------------
+\section{Kajian Pustaka}
+
+\subsection{Deteksi Deepfake Citra dan Video}
+FaceForensics++ \cite{rossler2019} dan Celeb-DF \cite{li2020celebdf} menjadi tolok ukur utama deteksi manipulasi wajah, sedangkan DFDC \cite{dolhansky2020} menyediakan data berskala besar dengan variasi kondisi nyata. Wang dkk. \cite{wang2020cnn} menunjukkan bahwa classifier CNN sederhana dengan augmentasi yang tepat dapat menggeneralisasi ke berbagai arsitektur GAN. Ojha dkk. \cite{ojha2023} memanfaatkan ruang fitur CLIP untuk mendeteksi gambar dari berbagai model generatif. Arsitektur \textit{Vision Transformer} (ViT) \cite{dosovitskiy2021} kini banyak dipakai sebagai \textit{backbone} classifier deepfake. Survei Tolosana dkk. \cite{tolosana2020} dan Mirsky \& Lee \cite{mirsky2021} menyoroti masalah generalisasi lintas dataset sebagai tantangan utama bidang ini.
+
+\subsection{Deteksi Suara Sintetis}
+Tantangan ASVspoof 2019 \cite{wang2020asvspoof} menetapkan protokol evaluasi \textit{anti-spoofing} dengan metrik \textit{Equal Error Rate} (EER). AASIST \cite{jung2022aasist} memodelkan artefak spektro-temporal dengan \textit{graph attention}. Model berbasis wav2vec~2.0 \cite{baevski2020} yang di-\textit{fine-tune} menunjukkan kinerja kompetitif. WaveFake \cite{frank2021} dan \textit{In-the-Wild} \cite{muller2022} menunjukkan bahwa kinerja detektor turun tajam pada audio di luar distribusi latih.
+
+\subsection{Forensik Citra Klasik dan Provenans}
+\textit{Error Level Analysis} (ELA) \cite{krawetz2007} memanfaatkan perbedaan galat kompresi JPEG antara area asli dan area yang disunting. Farid \cite{farid2009} merangkum teknik forensik citra berbasis statistik. Standar C2PA \cite{c2pa} menawarkan pendekatan provenans, yaitu kredensial konten yang ditandatangani secara kriptografis saat media dibuat.
+
+\subsection{Kalibrasi, Biaya Asimetris, dan Intervensi Perilaku}
+Jaringan saraf modern cenderung \textit{overconfident}. \textit{Temperature scaling} \cite{guo2017} adalah metode kalibrasi pasca-latih yang sederhana dan efektif. Elkan \cite{elkan2001} memformalkan pemilihan keputusan ketika biaya kesalahan tidak simetris. Dari sisi perilaku, Pennycook dkk. \cite{pennycook2021} menunjukkan bahwa mengarahkan perhatian pengguna pada akurasi dapat menurunkan niat berbagi misinformasi. Temuan ini menjadi dasar empiris fitur \textit{nudge} dalam sistem kami.
+
+\subsection{Etika Islam dan Teknologi Informasi}
+Fatwa MUI No.~24 Tahun 2017 \cite{mui2017} mewajibkan verifikasi informasi dan mengharamkan penyebaran hoaks, fitnah, ghibah, dan \textit{namimah} di media sosial. Auda \cite{auda2008} menawarkan pendekatan sistem terhadap \textit{Maqashid Syariah} yang memungkinkan prinsip syariah diturunkan menjadi kebutuhan rancangan. \textit{Model cards} \cite{mitchell2019} menyediakan kerangka transparansi untuk melaporkan batasan model. Di Indonesia, UU No.~27 Tahun 2022 \cite{uupdp2022} mengatur pelindungan data pribadi.
+
+\textbf{Celah penelitian.} Sejauh penelusuran kami \isi{sesuaikan setelah studi literatur}, belum ada detektor deepfake yang (a) dapat diakses langsung melalui kanal pesan instan berbahasa Indonesia dan (b) secara eksplisit merancang logika keputusan dan penyampaian hasil berdasarkan adab tabayyun.
+
+% ---------------------------------------------------------------------
+\section{Landasan Syariat}
+
+\subsection{Dalil Utama}
+
+\textbf{QS.~Al-Hujurat:~6}
+\begin{center}
+\ar{يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ}
+\end{center}
+``Wahai orang-orang yang beriman, jika seorang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya, agar kamu tidak mencelakakan suatu kaum karena ketidaktahuan(mu) yang berakibat kamu menyesali perbuatanmu itu'' \cite{kemenag} \isi{verifikasi teks Arab \& terjemahan di quran.kemenag.go.id}.
+
+Ayat ini mengandung tiga pesan desain. Pertama, sebuah berita belum boleh ditindaklanjuti sebelum diverifikasi, sehingga sistem harus menyediakan sarana verifikasi. Kedua, tujuan tabayyun adalah agar tidak \textit{mencelakakan suatu kaum}, sehingga kesalahan yang merugikan pihak tertuduh harus diberi bobot lebih besar. Ketiga, ancaman \textit{penyesalan} menuntut kehati-hatian, sehingga sistem tidak boleh memberikan kepastian palsu.
+
+\textbf{QS.~Al-Hujurat:~12} melarang banyak berprasangka, \textit{tajassus} (memata-matai), dan ghibah. Konsekuensinya, sistem tidak boleh dijadikan alat untuk mengidentifikasi atau melacak orang di dalam media.
+
+\textbf{QS.~An-Nur:~15--16} mencela orang yang menerima kabar dusta ``dengan lidahmu'' dan menyebarkannya tanpa ilmu \isi{verifikasi}. \textbf{QS.~Al-Isra:~36} melarang mengikuti sesuatu yang tidak diketahui ilmunya. \textbf{QS.~An-Nisa:~58} memerintahkan penunaian amanah, yang dalam konteks ini mencakup amanah atas data pengguna.
+
+\textbf{Hadis.} ``Cukuplah seseorang dianggap berdusta apabila ia menceritakan setiap yang ia dengar'' (HR.~Muslim, \textit{Muqaddimah}) \isi{nomor hadis \& derajat, verifikasi}. ``Tidak akan masuk surga seorang \textit{qattat} (pengadu domba)'' (HR.~Bukhari dan Muslim) \isi{nomor hadis, verifikasi}.
+
+\textbf{Kaidah fikih.} (1) \textit{Al-yaqin la yuzalu bisy-syakk}: keyakinan tidak dapat dihilangkan oleh keraguan. (2) \textit{Dar'ul mafasid muqaddam 'ala jalbil mashalih}: menolak kerusakan didahulukan atas meraih kemaslahatan. (3) \textit{La dharar wa la dhirar}: tidak boleh membahayakan diri sendiri maupun orang lain.
+
+\subsection{Penurunan Prinsip Desain}
+Tabel~\ref{tab:trace} merangkum penurunan dalil menjadi kebutuhan perangkat lunak beserta bukti pengujiannya. Versi lengkap terdapat pada berkas \texttt{ETHICS.md} di repositori.
+
+\begin{table*}[t]
+\centering
+\caption{Traceability matrix: dalil $\rightarrow$ kebutuhan $\rightarrow$ implementasi $\rightarrow$ pengujian}
+\label{tab:trace}
+\begin{tabular}{@{}p{2.6cm}p{4.6cm}p{4.4cm}p{4.6cm}@{}}
+\toprule
+\textbf{Dalil} & \textbf{Kebutuhan} & \textbf{Implementasi} & \textbf{Kasus uji}\\
+\midrule
+QS.~49:6, 17:36 & Verdict tiga tingkat, tanpa vonis mutlak & \texttt{decide\_verdict}, enum \texttt{Verdict} & \texttt{test\_three\_level\_verdict}, \texttt{test\_verdict\_text\_never\_absolute}\\
+\textit{Al-yaqin la yuzalu bisy-syakk} & Skor ragu-ragu tidak menjadi tuduhan & $\tau_{high}=0{,}80$ & \texttt{test\_doubt\_does\_not\_override\_...}\\
+\textit{Dar'ul mafasid} & Biaya salah tuduh $c_{FP}>c_{FN}$ & \texttt{calibrate.py::pick\_tau\_high} & metrik \textit{false accusation rate}\\
+QS.~17:36 & Tidak menebak tanpa sinyal; EXIF kosong bukan bukti & verdict \textsc{tidak dapat dianalisis} & \texttt{test\_no\_signal\_...}, \texttt{test\_missing\_metadata\_...}\\
+QS.~24:15, hadis Muslim & \textit{Nudge} menahan diri; tanpa tombol \textit{share} & \texttt{NUDGES}, \texttt{share\_allowed} & \texttt{test\_share\_only\_offered\_...}\\
+QS.~49:12 & Tanpa identifikasi orang & \texttt{is\_identification\_request} & \texttt{test\_identification\_requests\_...}\\
+QS.~4:58, \textit{Hifz al-'Irdh} & Persetujuan, auto-delete, hash ID, hak hapus & \texttt{TTLMediaStorage}, \texttt{anonymize\_user}, \texttt{/v1/forget} & \texttt{test\_media\_deleted\_after\_ttl}, \texttt{test\_analyze\_without\_consent\_...}\\
+\textit{Al-'Adl} & Audit bias antarsubgrup & \texttt{bias\_audit.py} & laporan \texttt{bias\_audit}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ---------------------------------------------------------------------
+\section{Metodologi}
+
+\subsection{Arsitektur Sistem}
+Sistem terdiri atas empat lapisan (Gbr.~\ref{fig:arch}): (1) \textbf{lapisan kanal}, yaitu bot Telegram (\texttt{python-telegram-bot}) dan antarmuka web (Streamlit); (2) \textbf{lapisan API} berbasis FastAPI yang menangani validasi persetujuan, batas laju permintaan, dan batas ukuran berkas; (3) \textbf{lapisan analisis} berisi \textit{media router}, modul-modul analisis, dan \textit{Tabayyun Engine}; serta (4) \textbf{lapisan infrastruktur} berupa penyimpanan sementara ber-TTL dan log audit SQLite yang hanya menyimpan \textit{hash}. Kanal berkomunikasi dengan API melalui HTTP sehingga model cukup dimuat sekali dan kanal baru dapat ditambahkan tanpa mengubah inti sistem.
+
+\gambar{gambar/arsitektur.png}{Arsitektur sistem Fatabayyanu.}{fig:arch}
+
+\subsection{Modul Analisis}
+\textbf{Detektor wajah deepfake.} Wajah dideteksi dengan \textit{Haar cascade} \cite{viola2001} \emph{hanya untuk memotong area wajah}, tanpa pengenalan identitas. Setiap potongan wajah (dengan margin 25\%) diklasifikasikan oleh ViT \cite{dosovitskiy2021} yang telah di-\textit{fine-tune} untuk deepfake (\texttt{prithivMLmods/Deep-Fake-Detector-v2-Model}). Skor citra adalah skor wajah tertinggi.
+
+\textbf{Detektor gambar buatan AI.} Model \texttt{Organika/sdxl-detector} memperkirakan probabilitas sebuah citra dihasilkan oleh model generatif.
+
+\textbf{Error Level Analysis.} Citra disimpan ulang dalam format JPEG berkualitas 90, kemudian selisih absolutnya divisualisasikan sebagai \textit{heatmap}. Skor heuristik adalah koefisien variasi rata-rata galat per blok $16\times16$. Karena tidak terkalibrasi, bobot ELA dalam fusi ditetapkan $0$: ELA berfungsi sebagai bukti visual bagi manusia, bukan penentu verdict.
+
+\textbf{Detektor suara sintetis.} Audio di-\textit{decode} menggunakan ffmpeg menjadi mono 16\,kHz (maksimal 60 detik), dipotong per 6 detik, lalu diklasifikasikan oleh model wav2vec~2.0 \cite{baevski2020} yang di-\textit{fine-tune} pada data \textit{In-the-Wild} \cite{muller2022} (\texttt{abhishtagatya/wav2vec2-base-960h-itw-deepfake}). Skor audio adalah rata-rata skor seluruh potongan. Spektrogram disertakan sebagai bukti visual.
+
+\textbf{Video.} Sebanyak $N=12$ frame diambil secara merata. Skor video adalah rata-rata tiga frame dengan skor tertinggi, karena manipulasi sering hanya muncul pada sebagian frame. Trek audio video dianalisis oleh detektor suara.
+
+\textbf{Metadata forensik.} Modul ini menghitung SHA-256, \textit{perceptual hash}, EXIF/XMP, jejak perangkat lunak penyunting, penanda generator AI, dan keberadaan manifest C2PA \cite{c2pa}. Penanda AI eksplisit diberi skor 0,95 dan jejak penyunting diberi skor 0,65. \emph{Ketiadaan} metadata tidak diberi skor, karena WhatsApp dan Telegram menghapus EXIF secara otomatis.
+
+\textbf{Penelusuran fakta.} Sistem membuat tautan \textit{reverse image search} (Google Lens, TinEye, Yandex, Bing) dan pencarian pada TurnBackHoax, CekFakta, serta Komdigi berdasarkan teks keterangan. Bila tersedia kunci API, sistem juga mencari klaim serupa melalui Google Fact Check Tools API.
+
+\subsection{Tabayyun Engine}
+Misalkan $\mathcal{M}$ adalah himpunan modul yang tersedia dan memberikan skor $s_i\in[0,1]$ dengan bobot $w_i>0$. Skor fusi dihitung sebagai
+\begin{equation}
+s=\frac{\sum_{i\in\mathcal{M}} w_i\, s_i}{\sum_{i\in\mathcal{M}} w_i}.
+\end{equation}
+Jika $\mathcal{M}=\emptyset$, sistem mengembalikan verdict \textsc{Tidak Dapat Dianalisis} dan tidak menebak.
+
+\textbf{Kalibrasi.} Agar skor dapat dimaknai sebagai probabilitas, digunakan \textit{temperature scaling} \cite{guo2017}:
+\begin{equation}
+\hat{p}=\sigma\!\left(\frac{\operatorname{logit}(s)}{T}\right),
+\end{equation}
+\begin{equation}
+T^{*}=\arg\min_{T>0}\, -\sum_{j}\big[y_j\log\hat p_j+(1-y_j)\log(1-\hat p_j)\big],
+\end{equation}
+dengan $T^{*}$ dioptimasi pada data validasi.
+
+\textbf{Ambang batas \textit{cost-sensitive}.} Mengikuti Elkan \cite{elkan2001}, $\tau_{high}$ dipilih dengan meminimalkan
+\begin{equation}
+C(\tau)=c_{FP}\cdot FP(\tau)+c_{FN}\cdot FN(\tau),\qquad c_{FP}=3,\;c_{FN}=1.
+\end{equation}
+Rasio $c_{FP}:c_{FN}=3:1$ merupakan operasionalisasi kaidah \textit{dar'ul mafasid}: menuduh media asli sebagai palsu (fitnah terhadap orang yang tidak bersalah) dipandang lebih berat daripada gagal mendeteksi media palsu. Kegagalan deteksi masih dimitigasi oleh zona ``meragukan'' dan tautan cek fakta. Ambang $\tau_{low}$ dipilih sehingga sekurang-kurangnya 90\% media manipulasi pada data validasi jatuh ke zona kuning atau merah.
+
+\textbf{Verdict tiga tingkat.}
+\begin{equation}
+\text{verdict}=
+\begin{cases}
+\text{Indikasi Kuat Manipulasi} & \hat p\ge\tau_{high}\\
+\text{Meragukan -- Perlu Tabayyun} & \tau_{low}\le\hat p<\tau_{high}\\
+\text{Tidak Ditemukan Indikasi} & \hat p<\tau_{low}
+\end{cases}
+\end{equation}
+Label hijau sengaja berbunyi ``tidak ditemukan indikasi'', bukan ``asli'', agar sistem tidak memberikan rasa aman palsu. Penanda AI eksplisit dalam metadata menaikkan verdict menjadi \textit{Indikasi Kuat}, karena penanda tersebut merupakan bukti, bukan dugaan.
+
+\textbf{Penyampaian hasil.} Setiap hasil memuat alasan per modul (QS.~Al-Isra:~36), bukti visual, ajakan menahan diri, dan tombol ``ajukan tinjauan manual''. Tombol berbagi hanya ditampilkan untuk verdict hijau sebagai langkah anti-\textit{namimah}.
+
+\subsection{Privasi dan Amanah Data}
+Media tidak diproses sebelum pengguna menyetujui kebijakan privasi. Citra dianalisis langsung di memori. Audio dan video ditulis ke berkas sementara bernama acak yang dihapus segera setelah analisis, termasuk ketika terjadi galat. Selain itu, proses \textit{sweeper} menghapus berkas yang melewati TTL 10 menit. Log audit hanya menyimpan SHA-256 media, verdict, skor, dan HMAC-SHA256 dari ID pengguna. Pengguna dapat menarik persetujuan dan melepaskan kaitan riwayatnya melalui perintah \texttt{/hapus\_data}.
+
+\subsection{Dataset dan Protokol Evaluasi}
+\isi{Jelaskan dataset yang benar-benar dipakai: nama, sumber, lisensi, jumlah sampel real/fake per modalitas, cara sampling, pembagian val/test.} Kalibrasi ($T$, $\tau_{low}$, $\tau_{high}$) dilakukan pada split validasi, sedangkan seluruh angka yang dilaporkan dihitung pada split uji yang terpisah. Ketahanan sistem diuji dengan mensimulasikan kompresi WhatsApp (citra diubah ukurannya menjadi maksimal 1600\,px dengan JPEG kualitas 60; audio dikodekan dengan Opus 16\,kbps).
+
+\textbf{Metrik.} Akurasi, presisi, \textit{recall}, F1, ROC-AUC, EER, dan \textit{Expected Calibration Error} (ECE). Ditambah satu metrik etis: \textbf{tingkat salah tuduh}, yaitu proporsi media asli yang menerima verdict \textit{Indikasi Kuat}. Latensi diukur per permintaan pada \isi{spesifikasi: CPU, RTX 4060 8\,GB, RAM}.
+
+% ---------------------------------------------------------------------
+\section{Implementasi dan Pengujian Perangkat Lunak}
+
+Sistem diimplementasikan dalam Python~3.12 dengan FastAPI, PyTorch, dan Hugging Face Transformers. Kode mengikuti \textit{clean architecture}: setiap analyzer mengembalikan struktur \texttt{ModuleResult} yang seragam, dan model dimuat secara \textit{lazy} dengan \textit{graceful degradation}, sehingga kegagalan satu model tidak menghentikan sistem. Kualitas kode dijaga dengan \textit{linter} \texttt{ruff}, \isi{n} kasus uji \texttt{pytest} (unit dan integrasi) dengan cakupan \isi{x}\%, serta \textit{pipeline} GitHub Actions. Sistem dapat dijalankan dengan satu perintah melalui Docker Compose. Dokumentasi API OpenAPI tersedia otomatis di \texttt{/docs}.
+
+Gbr.~\ref{fig:bot} memperlihatkan contoh interaksi bot Telegram.
+
+\gambar{gambar/tangkapan_bot.png}{Contoh respons bot Telegram untuk sebuah media uji.}{fig:bot}
+
+% ---------------------------------------------------------------------
+\section{Hasil dan Pembahasan}
+
+\subsection{Kinerja Deteksi}
+Tabel~\ref{tab:hasil} menyajikan kinerja pada split uji. \isi{Semua angka dari evaluation/results/metrics\_test\_*.json}
+
+\begin{table}[t]
+\centering
+\caption{Kinerja pada data uji}
+\label{tab:hasil}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Metrik} & \textbf{Citra} & \textbf{Audio} & \textbf{Video}\\
+\midrule
+Jumlah sampel (asli/palsu) & \isi{} & \isi{} & \isi{}\\
+ROC-AUC & \isi{} & \isi{} & \isi{}\\
+EER & \isi{} & \isi{} & \isi{}\\
+ECE sebelum/sesudah kalibrasi & \isi{} & \isi{} & \isi{}\\
+F1 @ $\tau_{high}$ & \isi{} & \isi{} & \isi{}\\
+F1 @ 0,5 & \isi{} & \isi{} & \isi{}\\
+\textbf{Tingkat salah tuduh} & \isi{} & \isi{} & \isi{}\\
+Latensi rata-rata (ms) & \isi{} & \isi{} & \isi{}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\gambar{../evaluation/results/roc_test_image.png}{Kurva ROC detektor citra pada data uji.}{fig:roc}
+\gambar{../evaluation/results/hist_test_image.png}{Distribusi skor terkalibrasi dan ambang tiga tingkat verdict.}{fig:hist}
+
+\subsection{Pengaruh Ambang Cost-Sensitive}
+\isi{Bandingkan ambang 0,5 dan $\tau_{high}$ hasil kalibrasi: berapa banyak salah tuduh (FP) yang dicegah, dan berapa biayanya dalam bentuk FN tambahan. Jelaskan bahwa sebagian media palsu yang ``lolos'' dari zona merah tetap jatuh ke zona kuning (lihat fake\_yellow\_rate).}
+
+\subsection{Ketahanan terhadap Kompresi Pesan Instan}
+\isi{Tabel perbandingan AUC/EER sebelum dan sesudah simulasi kompresi WhatsApp. Diskusikan penurunan kinerja secara jujur.}
+
+\subsection{Audit Bias}
+\isi{Jika subgroups.csv tersedia: tampilkan FPR/FNR per subgrup dan selisih maksimum. Jika tidak sempat, nyatakan sebagai keterbatasan dan rencana kerja lanjutan; jangan mengarang.}
+
+\subsection{Pengujian Prinsip Etika}
+Seluruh kebutuhan etis R1--R17 pada \texttt{ETHICS.md} memiliki kasus uji otomatis yang lulus (\isi{n}/\isi{n}). Contohnya, pengujian memastikan bahwa (i) skor 0,50--0,79 tidak pernah menghasilkan verdict \textit{Indikasi Kuat}; (ii) tidak ada berkas media yang tersisa setelah analisis, termasuk ketika model mengalami galat; (iii) ID pengguna mentah tidak pernah muncul dalam log; dan (iv) permintaan tanpa persetujuan ditolak sebelum media disentuh oleh model.
+
+\subsection{Uji Pengguna}
+\isi{Opsional bila sempat: hasil System Usability Scale dari n responden. Jika tidak dilakukan, hapus subbagian ini.}
+
+% ---------------------------------------------------------------------
+\section{Analisis Reflektif Etika Islam}
+
+\textbf{AI sebagai \textit{wasilah}, bukan hakim.} Penilaian kebenaran berita dalam Islam menuntut ilmu dan kehati-hatian. Model statistik hanya memperkirakan peluang berdasarkan pola data latih, sehingga tidak memiliki ``ilmu'' dalam pengertian QS.~Al-Isra:~36. Karena itu, sistem dirancang untuk \emph{membantu} tabayyun, bukan menggantikannya. Rancangan ini tampak dari tiga tingkat verdict, tautan ke pemeriksa fakta manusia, dan jalur tinjauan manual.
+
+\textbf{Paradoks detektor sebagai penyebar fitnah.} Detektor yang terlalu agresif justru dapat melanggar tujuan yang hendak ia lindungi: jika video ceramah asli dilabeli ``deepfake'', kehormatan sang dai tetap rusak, kali ini oleh mesin. Kaidah \textit{al-yaqin la yuzalu bisy-syakk} memberikan landasan untuk menjadikan keaslian sebagai praduga asal, dan pilihan $c_{FP}>c_{FN}$ adalah terjemahan kuantitatifnya. Konsekuensi yang kami terima secara sadar adalah sebagian media palsu tidak masuk zona merah. Risiko ini dimitigasi dengan zona kuning yang tetap menganjurkan untuk tidak menyebarkan.
+
+\textbf{Privasi sebagai bagian dari \textit{Hifz al-'Irdh}.} Melindungi kehormatan tokoh tidak boleh dilakukan dengan mengorbankan kehormatan pengguna. Fitur pengenalan wajah sengaja tidak dibangun walaupun secara teknis mudah dan mungkin ``berguna''. Fitur semacam itu membuka pintu \textit{tajassus} (QS.~Al-Hujurat:~12) dan penyalahgunaan untuk melacak individu.
+
+\textbf{Potensi mudarat dan mitigasinya.} \isi{Diskusikan: (1) pembuat hoaks menguji deepfake di bot sampai lolos (mitigasi: rate limit, tidak mempublikasikan skor per model secara rinci); (2) hasil hijau dijadikan legitimasi (mitigasi: redaksi ``tidak ditemukan indikasi'' + disclaimer); (3) bias data latih terhadap wajah/suara non-Indonesia.}
+
+\textbf{Keterbatasan.} Model yang digunakan adalah model pralatih dari komunitas tanpa \textit{fine-tuning} pada data lokal Indonesia. Generator baru dapat lolos deteksi. Deteksi C2PA belum memvalidasi tanda tangan kriptografis. Evaluasi dilakukan pada \isi{n} sampel sehingga belum mewakili seluruh variasi konten di lapangan.
+
+% ---------------------------------------------------------------------
+\section{Kesimpulan dan Saran}
+
+Penelitian ini menghasilkan Fatabayyanu, sebuah bot verifikasi deepfake multimodal yang menerjemahkan prinsip tabayyun dan \textit{Hifz al-'Irdh} ke dalam mekanisme komputasional yang eksplisit dan teruji. Hasil evaluasi menunjukkan \isi{ringkas 2--3 temuan utama dengan angka}. Kontribusi terpenting penelitian ini bukan semata akurasi deteksi, melainkan bahwa \emph{cara sistem mengambil dan menyampaikan keputusan} dapat dirancang agar meminimalkan mudarat sesuai \textit{Maqashid Syariah}.
+
+Saran pengembangan lanjutan meliputi: (1) \textit{fine-tuning} dengan dataset deepfake berbahasa dan berwajah Indonesia yang dibuat secara etis dengan persetujuan; (2) validasi kriptografis C2PA; (3) integrasi resmi dengan pemeriksa fakta seperti Mafindo; (4) kanal WhatsApp; dan (5) uji pengguna yang lebih luas untuk mengukur efek \textit{nudge} terhadap niat berbagi.
+
+% ---------------------------------------------------------------------
+\section*{Pernyataan Penggunaan AI}
+Sesuai Tata Tertib 7.2, tim menggunakan AI generatif (Claude, Anthropic) sebagai alat bantu penyusunan kode dan draf dokumen. Seluruh kode telah dijalankan dan diuji oleh tim, seluruh angka evaluasi berasal dari eksperimen yang dijalankan tim, dan seluruh dalil telah diverifikasi ke sumber primer. Rincian terdapat pada lampiran \textit{Transparency Declaration}.
+
+% ---------------------------------------------------------------------
+% PERIKSA SETIAP ENTRI (judul, penulis, tahun, halaman) SEBELUM DIKUMPULKAN.
+\begin{thebibliography}{99}
+
+\bibitem{rossler2019} A. R{\"o}ssler, D. Cozzolino, L. Verdoliva, C. Riess, J. Thies, and M. Nie{\ss}ner, ``FaceForensics++: Learning to detect manipulated facial images,'' in \textit{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2019.
+
+\bibitem{li2020celebdf} Y. Li, X. Yang, P. Sun, H. Qi, and S. Lyu, ``Celeb-DF: A large-scale challenging dataset for DeepFake forensics,'' in \textit{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2020.
+
+\bibitem{dolhansky2020} B. Dolhansky \textit{et al.}, ``The DeepFake Detection Challenge (DFDC) dataset,'' \textit{arXiv:2006.07397}, 2020.
+
+\bibitem{wang2020cnn} S.-Y. Wang, O. Wang, R. Zhang, A. Owens, and A. A. Efros, ``CNN-generated images are surprisingly easy to spot\ldots for now,'' in \textit{Proc. CVPR}, 2020.
+
+\bibitem{ojha2023} U. Ojha, Y. Li, and Y. J. Lee, ``Towards universal fake image detectors that generalize across generative models,'' in \textit{Proc. CVPR}, 2023.
+
+\bibitem{dosovitskiy2021} A. Dosovitskiy \textit{et al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2021.
+
+\bibitem{tolosana2020} R. Tolosana, R. Vera-Rodriguez, J. Fierrez, A. Morales, and J. Ortega-Garcia, ``Deepfakes and beyond: A survey of face manipulation and fake detection,'' \textit{Information Fusion}, vol. 64, pp. 131--148, 2020.
+
+\bibitem{mirsky2021} Y. Mirsky and W. Lee, ``The creation and detection of deepfakes: A survey,'' \textit{ACM Computing Surveys}, vol. 54, no. 1, 2021.
+
+\bibitem{wang2020asvspoof} X. Wang \textit{et al.}, ``ASVspoof 2019: A large-scale public database of synthesized, converted and replayed speech,'' \textit{Computer Speech \& Language}, vol. 64, 2020.
+
+\bibitem{jung2022aasist} J.-w. Jung \textit{et al.}, ``AASIST: Audio anti-spoofing using integrated spectro-temporal graph attention networks,'' in \textit{Proc. IEEE ICASSP}, 2022.
+
+\bibitem{baevski2020} A. Baevski, H. Zhou, A. Mohamed, and M. Auli, ``wav2vec 2.0: A framework for self-supervised learning of speech representations,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{frank2021} J. Frank and L. Sch{\"o}nherr, ``WaveFake: A data set to facilitate audio deepfake detection,'' in \textit{NeurIPS Datasets and Benchmarks Track}, 2021.
+
+\bibitem{muller2022} N. M. M{\"u}ller, P. Czempin, F. Dieckmann, A. Froghyar, and K. B{\"o}ttinger, ``Does audio deepfake detection generalize?'' in \textit{Proc. Interspeech}, 2022.
+
+\bibitem{krawetz2007} N. Krawetz, ``A picture's worth\ldots: Digital image analysis and forensics,'' \textit{Black Hat Briefings}, 2007.
+
+\bibitem{farid2009} H. Farid, ``Image forgery detection,'' \textit{IEEE Signal Processing Magazine}, vol. 26, no. 2, pp. 16--25, 2009.
+
+\bibitem{c2pa} Coalition for Content Provenance and Authenticity, ``C2PA technical specification,'' [Online]. Available: \url{https://c2pa.org/specifications/}
+
+\bibitem{viola2001} P. Viola and M. Jones, ``Rapid object detection using a boosted cascade of simple features,'' in \textit{Proc. CVPR}, 2001.
+
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \textit{Proc. Int. Conf. Machine Learning (ICML)}, 2017.
+
+\bibitem{elkan2001} C. Elkan, ``The foundations of cost-sensitive learning,'' in \textit{Proc. Int. Joint Conf. Artificial Intelligence (IJCAI)}, 2001.
+
+\bibitem{pennycook2021} G. Pennycook, Z. Epstein, M. Mosleh, A. A. Arechar, D. Eckles, and D. G. Rand, ``Shifting attention to accuracy can reduce misinformation online,'' \textit{Nature}, vol. 592, pp. 590--595, 2021.
+
+\bibitem{mitchell2019} M. Mitchell \textit{et al.}, ``Model cards for model reporting,'' in \textit{Proc. ACM Conf. Fairness, Accountability, and Transparency (FAT*)}, 2019.
+
+\bibitem{auda2008} J. Auda, \textit{Maqasid al-Shariah as Philosophy of Islamic Law: A Systems Approach}. London: International Institute of Islamic Thought, 2008.
+
+\bibitem{mui2017} Majelis Ulama Indonesia, ``Fatwa MUI Nomor 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah melalui Media Sosial,'' Jakarta, 2017.
+
+\bibitem{kemenag} Kementerian Agama RI, ``Qur'an Kemenag,'' [Online]. Available: \url{https://quran.kemenag.go.id}
+
+\bibitem{uupdp2022} Republik Indonesia, ``Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi,'' 2022.
+
+\end{thebibliography}
+
+\end{document}

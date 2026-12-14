@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - hf-models:/models
+      - audit-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/v1/health')"]
+      interval: 30s
+      start_period: 180s
+
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      FTB_API_URL: http://api:8000
+    command: ["python", "-m", "fatabayyanu.channels.telegram_bot"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build: .
+    environment:
+      FTB_API_URL: http://api:8000
+    command: ["streamlit", "run", "src/fatabayyanu/channels/web_app.py", "--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  hf-models:
+  audit-data:

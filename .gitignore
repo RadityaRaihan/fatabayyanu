@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.tmp_media/
+data/*
+!data/README.md
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
