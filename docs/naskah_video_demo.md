@@ -1,4 +1,4 @@
-# Naskah Video Demo Fatabayyanu (target 9 menit, batas 7–10 menit)
+# Naskah Video Demo Fatabayyanu (target 8,5 menit, batas 7–10 menit)
 
 **Mata kuliah:** ICT dan Islam, Topik C (Deteksi Deepfake & Media Manipulasi Berbasis Tabayyun)
 **Kelompok:** Radit, Raflhy, Raihan
@@ -9,9 +9,9 @@
 
 | Anggota | Bagian yang dibawakan | Durasi bicara | Saat tidak bicara |
 |---|---|---|---|
-| **Radit** | Pembuka, masalah & landasan syariah, evaluasi, penutup | ±3:05 | Operator layar segmen 5 (Telegram) |
+| **Radit** | Pembuka, masalah & landasan syariah, evaluasi, penutup | ±3:05 | Operator layar segmen 5 |
 | **Raflhy** | Arsitektur, demo web (foto & metadata) | ±3:20 | Operator layar segmen 4f–4g dan slide segmen 6 |
-| **Raihan** | Demo web (audio, video, tindak lanjut), demo Telegram, integrasi etika | ±2:50 | Operator layar segmen 4a–4e |
+| **Raihan** | Demo web (audio, video, tindak lanjut, penolakan identifikasi), integrasi etika | ±2:00 | Operator layar segmen 4a–4e |
 
 Tips: yang bicara tidak perlu sekaligus mengoperasikan layar, supaya narasi lancar. Rekam per segmen, lalu gabungkan. Lebih mudah diulang kalau ada yang salah.
 
@@ -34,26 +34,21 @@ Jangan menyebarkan ulang hoaks yang menyerang kehormatan orang sungguhan. Ini se
 
 > Jalankan semua berkas sekali sebelum merekam dan catat hasil aslinya. Kalau hasilnya berbeda dari kolom di atas, **pakai hasil yang muncul** dan ubah narasinya. Jangan menyunting hasil di layar.
 
-### 2. Nyalakan sistem (3 terminal, dari folder `fatabayyanu`)
+### 2. Buka aplikasi
+
+Demo memakai web online: https://fatabayyanu.streamlit.app/. Buka beberapa menit sebelum merekam, karena aplikasi yang lama tidak dibuka perlu dibangunkan dan memuat model dulu.
+
+Tunggu sampai baris status menampilkan empat titik hijau: Server siap, Detektor wajah, Detektor gambar AI, Detektor suara. Lakukan satu analisis pemanasan supaya waktu proses di video cepat.
+
+*Cadangan kalau internet bermasalah:* jalankan di laptop dengan satu perintah dari folder `fatabayyanu`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m fatabayyanu.api
+.\.venv\Scripts\streamlit.exe run streamlit_app.py
 ```
-
-```powershell
-.\.venv\Scripts\streamlit.exe run src\fatabayyanu\channels\web_app.py --server.port 8502
-```
-
-```powershell
-.\.venv\Scripts\python.exe -m fatabayyanu.channels.telegram_bot
-```
-
-Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, Detektor wajah, Detektor gambar AI, Detektor suara. Lakukan satu analisis pemanasan supaya waktu proses di video cepat.
 
 ### 3. Pengaturan layar
 
 - Browser zoom 110–125% supaya teks terbaca di video. Tutup tab dan notifikasi lain.
-- Telegram Desktop di sisi kanan layar, atau rekam HP dengan scrcpy.
 - Buka diagram arsitektur dari README atau laporan dalam bentuk gambar.
 - Siapkan 6–8 slide sederhana untuk segmen 1, 2, 3, 7, dan 8 (judul, masalah, ayat, arsitektur, etika, evaluasi, penutup).
 
@@ -64,7 +59,7 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 ### Segmen 1: Pembuka (0:00–0:40) · Slide judul · **Radit**
 
 > Assalamu'alaikum warahmatullahi wabarakatuh. Kami kelompok [ISI nomor] dari mata kuliah ICT dan Islam. Saya Radit, bersama Raflhy dan Raihan.
-> Kami membangun **Fatabayyanu**, sistem pendeteksi deepfake dan media manipulasi berbasis prinsip tabayyun. Sistem ini tersedia dalam dua kanal: aplikasi web dan bot Telegram.
+> Kami membangun **Fatabayyanu**, sistem pendeteksi deepfake dan media manipulasi berbasis prinsip tabayyun. Sistem ini berupa aplikasi web yang bisa dibuka siapa saja di fatabayyanu.streamlit.app.
 
 *Visual:* slide judul, wordmark Fatabayyanu, nama dan NIM: Radit [ISI NIM], Raflhy [ISI NIM], Raihan [ISI NIM].
 
@@ -85,7 +80,7 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 
 ### Segmen 3: Arsitektur singkat (1:50–2:50) · Diagram · **Raflhy**
 
-> Pengguna mengirim media lewat web atau Telegram ke satu API berbasis FastAPI. API mengenali jenis berkas dari isinya, lalu menjalankan detektor yang sesuai:
+> Pengguna mengunggah media lewat aplikasi web, lalu web mengirimnya ke API berbasis FastAPI. API mengenali jenis berkas dari isinya, lalu menjalankan detektor yang sesuai:
 > - detektor wajah deepfake dan detektor gambar buatan AI untuk foto,
 > - detektor suara sintetis berbasis wav2vec2 untuk audio,
 > - untuk video, 12 cuplikan gambar diambil lalu diperiksa, dan jalur suaranya ikut diperiksa,
@@ -121,7 +116,7 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 
 **4d. Foto AI → kuning atau merah (4:10–4:50)**
 > Sekarang wajah buatan AI. [ISI hasil asli dan skor.] Detektor gambar AI memberi sinyal tinggi. Di tab **Bukti visual** terlihat peta Error Level Analysis sebagai bukti pendukung.
-> Ketika hasilnya merah, sistem menampilkan ajakan untuk tidak menyebarkan dulu, dan tidak ada tombol "bagikan". Ini penerapan larangan namimah: kabar yang belum jelas tidak ikut diteruskan.
+> Ketika hasilnya merah, sistem menampilkan ajakan untuk tidak menyebarkan dulu, dan tidak ada teks untuk dibagikan. Ini penerapan larangan namimah: kabar yang belum jelas tidak ikut diteruskan.
 
 *Aksi:* buka tab Bukti visual, lalu tab Metadata berkas.
 
@@ -141,40 +136,23 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 
 ---
 
-### Segmen 5: Demo bot Telegram (5:50–7:10) · Layar Telegram · **Raihan** (operator layar: Radit)
+### Segmen 5: Menolak identifikasi wajah (5:50–6:20) · Layar browser · **Raihan** (operator layar: Radit)
 
+> Bagaimana kalau ada yang ingin tahu siapa orang di dalam foto? Kita tulis "siapa orang ini?" di kolom klaim.
+> Aplikasi menolak dengan santun, dan medianya tidak dikirim ke server sama sekali. Kami sengaja tidak membuat pengenalan wajah, karena itu termasuk tajassus, mencari-cari aib orang, yang dilarang di ayat 12 surat yang sama.
 
-**5a. /start dan persetujuan (5:50–6:10)**
-> Kanal kedua adalah bot Telegram. Saat /start, bot menjelaskan cara kerja dan kebijakan privasinya, lalu meminta persetujuan. Tanpa menekan "Saya setuju", media tidak akan diproses.
-
-*Aksi:* ketik `/start`, lalu tekan ✅ Saya setuju.
-
-**5b. Kirim media (6:10–6:40)**
-> Kita teruskan voice note sintetis tadi seperti orang meneruskan pesan di grup. Hasilnya **indikasi kuat manipulasi** [ISI cek ulang di Telegram; pretest lewat API: skor 99,6%]. Bot membalas dengan tingkat indikasi, alasan, metadata, dan tombol tautan cek fakta. Tidak ada tombol bagikan karena hasilnya merah.
-> Kalau yang dikirim foto asli dan hasilnya hijau, barulah tombol **Bagikan hasil pemeriksaan** muncul.
-
-*Aksi:* kirim `suara_tts.wav` atau `.ogg`, tunggu balasan, tunjuk tombol. Lalu kirim `foto_asli.jpg` dan tunjuk tombol 📤.
-
-**5c. Menolak identifikasi (6:40–6:55)**
-> Kalau pengguna bertanya "siapa orang ini?", bot menolak dengan santun. Kami tidak membangun pengenalan wajah, karena itu termasuk tajassus, mencari-cari aib orang, yang dilarang di ayat 12 surat yang sama.
-
-*Aksi:* ketik `siapa orang ini?` dan tunjukkan balasan penolakan.
-
-**5d. Hak untuk dilupakan (6:55–7:10)**
-> Terakhir, /hapus_data menghapus seluruh catatan analisis milik pengguna.
-
-*Aksi:* ketik `/hapus_data` dan tunjukkan balasannya. Bisa juga tampilkan `/tabayyun` sekilas.
+*Aksi:* unggah foto apa saja, tulis `siapa orang ini?` di kolom klaim, centang persetujuan, klik "Periksa media", lalu tunjuk pesan penolakan.
 
 ---
 
-### Segmen 6: Integrasi etika (7:10–8:00) · Slide matriks · **Raihan** (operator slide: Raflhy)
+### Segmen 6: Integrasi etika (6:20–7:10) · Slide matriks · **Raihan** (operator slide: Raflhy)
 
 > Kami memetakan setiap prinsip syariah ke kode yang bisa diuji. Ringkasnya:
 > - **Tabayyun (Al-Hujurat 6):** tiga tingkat hasil, selalu disertai alasan dan jalan menelusuri sumber.
 > - **Larangan su'uzhan dan buhtan:** tidak ada kalimat vonis mutlak, dan ini dijaga oleh unit test. Salah tuduh diberi bobot biaya tiga kali.
 > - **Larangan tajassus:** tanpa pengenalan wajah, dan permintaan identifikasi ditolak.
-> - **Hifz al-'irdh dan amanah data:** persetujuan wajib, media dihapus otomatis, ID pengguna disimpan dalam bentuk hash, serta ada fitur hapus data.
-> - **Larangan namimah:** tombol bagikan hanya muncul bila tidak ditemukan indikasi.
+> - **Hifz al-'irdh dan amanah data:** persetujuan wajib, media dihapus otomatis, ID pengguna disimpan dalam bentuk hash, dan riwayat pemeriksaan hilang saat halaman ditutup.
+> - **Larangan namimah:** teks untuk dibagikan hanya muncul bila tidak ditemukan indikasi.
 >
 > Matriks lengkapnya ada di berkas ETHICS.md di repositori. Semua dalil di laporan sudah kami verifikasi dengan [ISI sumber verifikasi, misalnya Quran Kemenag dan kitab rujukan].
 
@@ -182,11 +160,11 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 
 ---
 
-### Segmen 7: Evaluasi dan keterbatasan (8:00–8:45) · Slide/grafik · **Radit**
+### Segmen 7: Evaluasi dan keterbatasan (7:10–7:55) · Slide/grafik · **Radit**
 
 > Kami menguji sistem pada [ISI nama dataset dan jumlah sampel]. Hasilnya: [ISI AUC/EER/F1 per modalitas dari `evaluation/results/`]. Tingkat salah tuduh media asli sebagai indikasi kuat sebesar [ISI].
 > Setelah media dikompres seperti di WhatsApp, performanya [ISI hasil uji robustness].
-> Kode kami diuji dengan 78 unit dan integration test, dengan cakupan 90%.
+> Kode kami diuji dengan 79 unit dan integration test.
 >
 > Keterbatasannya: detektor bisa tertinggal oleh teknik deepfake baru; tangkapan layar atau wajah yang terlalu kecil tidak bisa dinilai dengan baik; dan sistem ini tidak memeriksa kebenaran narasi. Karena itu hasilnya selalu disebut *indikasi*, bukan vonis.
 
@@ -194,13 +172,13 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 
 ---
 
-### Segmen 8: Penutup (8:45–9:15) · Slide · **Radit**
+### Segmen 8: Penutup (7:55–8:25) · Slide · **Radit**
 
-> Kode sumber, cara instalasi, dokumentasi API, dan deklarasi penggunaan AI tersedia di GitHub: [ISI URL repo].
+> Kode sumber, cara instalasi, dokumentasi API, dan deklarasi penggunaan AI tersedia di GitHub: github.com/RadityaRaihan/fatabayyanu. Aplikasinya bisa dicoba langsung di fatabayyanu.streamlit.app.
 > Teknologi bisa memalsukan apa saja, tetapi perintah *fatabayyanu* tetap relevan: periksa dulu, baru sebarkan.
 > Terima kasih. Wassalamu'alaikum warahmatullahi wabarakatuh.
 
-*Visual:* URL repo, kode QR, dan nama anggota. Sebaiknya ketiga anggota tampil di kamera untuk salam penutup (±5 detik).
+*Visual:* URL repo, URL aplikasi, kode QR, dan nama anggota. Sebaiknya ketiga anggota tampil di kamera untuk salam penutup (±5 detik).
 
 ---
 
@@ -213,17 +191,17 @@ Tunggu sampai baris status di web menampilkan empat titik hijau: Server siap, De
 | 3 Arsitektur | 1:50–2:50 | 1:00 | Raflhy |
 | 4a–4e Demo web (foto) | 2:50–5:10 | 2:20 | Raflhy |
 | 4f–4g Demo web (audio, video) | 5:10–5:50 | 0:40 | Raihan |
-| 5 Demo Telegram | 5:50–7:10 | 1:20 | Raihan |
-| 6 Etika | 7:10–8:00 | 0:50 | Raihan |
-| 7 Evaluasi | 8:00–8:45 | 0:45 | Radit |
-| 8 Penutup | 8:45–9:15 | 0:30 | Radit |
-| **Total** | | **±9:15** |
+| 5 Menolak identifikasi | 5:50–6:20 | 0:30 | Raihan |
+| 6 Etika | 6:20–7:10 | 0:50 | Raihan |
+| 7 Evaluasi | 7:10–7:55 | 0:45 | Radit |
+| 8 Penutup | 7:55–8:25 | 0:30 | Radit |
+| **Total** | | **±8:25** |
 
-Cadangan ±45 detik sebelum batas 10 menit. Jika durasi lebih, potong 4e (metadata) atau 5d (hapus data). Jika kurang dari 7 menit, tambahkan demo `suara_asli.ogg` di segmen 4f.
+Cadangan ±1,5 menit sebelum batas 10 menit. Jika durasi lebih, potong 4e (metadata). Jika kurang dari 7 menit, tambahkan demo `suara_asli.ogg` di segmen 4f.
 
 ## D. Checklist sebelum unggah
 
-- [ ] Resolusi 1080p, suara jelas tanpa gema, dan tidak ada notifikasi pribadi atau token bot di layar.
+- [ ] Resolusi 1080p, suara jelas tanpa gema, dan tidak ada notifikasi pribadi di layar.
 - [ ] Semua hasil di video adalah hasil asli, tanpa suntingan angka.
 - [ ] Semua `[ISI …]` sudah diganti; kalimat angka evaluasi dihapus bila belum ada datanya.
 - [ ] Teks ayat diambil dari sumber resmi dan sama dengan yang ada di laporan.

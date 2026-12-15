@@ -22,6 +22,16 @@ def test_analyze_without_consent_is_rejected(pipeline_factory, settings, jpeg_by
     assert p.face.calls == 0  # media sama sekali tidak dianalisis
 
 
+def test_identification_request_is_refused(pipeline_factory, settings, jpeg_bytes):
+    p = pipeline_factory()
+    with client_for(p, settings) as c:
+        r = c.post("/v1/analyze", files={"file": ("a.jpg", jpeg_bytes)},
+                   data={"consent": "true", "caption": "siapa orang ini?"})
+    assert r.status_code == 422
+    assert "tajassus" in r.json()["detail"]
+    assert p.face.calls == 0  # media tidak dianalisis
+
+
 def test_analyze_image_high_score(pipeline_factory, settings, jpeg_bytes):
     p = pipeline_factory(face=0.95, synthetic=0.9)
     with client_for(p, settings) as c:

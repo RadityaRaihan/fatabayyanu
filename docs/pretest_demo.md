@@ -31,5 +31,5 @@ Uji perilaku etis:
 2. **`foto_ai.png`**: wajah buatan generator AI.
 3. **`suara_asli.ogg`**: voice note suara asli salah satu anggota. **Penting:** semua uji audio di atas memakai TTS. Belum ada bukti detektor suara memberi hasil hijau untuk suara manusia. Uji ini wajib sebelum merekam. Kalau suara asli ternyata ikut merah, jangan disembunyikan: tampilkan sebagai keterbatasan di segmen 7.
 4. **Video berwajah dengan suara TTS**: supaya demo segmen 4f juga memperlihatkan detektor wajah di video.
-5. **Bot Telegram dengan token asli**: belum ada token.
+5. **Bot Telegram**: tidak dipakai. Kelompok memutuskan demo dan laporan hanya memakai web; kode bot tetap ada di repo tetapi belum diuji dengan token asli.
 6. **Evaluasi dataset**: folder `data/eval/` masih kosong, jadi AUC/EER/F1 dan tingkat salah tuduh belum bisa dihitung.

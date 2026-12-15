@@ -76,10 +76,11 @@ PRIVACY_POLICY = (
     "1. Media yang Anda kirim hanya dipakai untuk analisis dan <b>dihapus otomatis</b> "
     "segera setelah selesai (paling lama 10 menit).\n"
     "2. Kami hanya menyimpan <i>sidik jari digital</i> (hash) media dan hasil analisis, "
-    "tanpa menyimpan foto/suara/video Anda. ID Telegram Anda disimpan dalam bentuk tersamar (hash).\n"
-    "3. Bot <b>tidak</b> melakukan pengenalan wajah atau identifikasi siapa orang di dalam media.\n"
+    "tanpa menyimpan foto/suara/video Anda. ID pengguna hanya berupa ID sesi acak dan disimpan "
+    "dalam bentuk tersamar (hash).\n"
+    "3. Sistem <b>tidak</b> melakukan pengenalan wajah atau identifikasi siapa orang di dalam media.\n"
     "4. Teks keterangan yang Anda kirim dapat diteruskan ke layanan pencarian cek fakta.\n"
-    "5. Anda dapat menarik persetujuan kapan saja dengan perintah /hapus_data."
+    "5. Riwayat pemeriksaan hanya ada selama halaman dibuka dan hilang saat halaman ditutup."
 )
 
 IDENTIFICATION_REFUSAL = (

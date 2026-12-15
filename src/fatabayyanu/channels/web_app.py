@@ -21,7 +21,8 @@ from html import escape
 import httpx
 import streamlit as st
 
-from fatabayyanu.core.messages_id import ABOUT_TABAYYUN, DISCLAIMER, PRIVACY_POLICY
+from fatabayyanu.core.messages_id import ABOUT_TABAYYUN, DISCLAIMER, IDENTIFICATION_REFUSAL, PRIVACY_POLICY
+from fatabayyanu.privacy.guards import is_identification_request
 
 API_URL = os.getenv("FTB_API_URL", "http://127.0.0.1:8000")
 
@@ -353,6 +354,10 @@ with tab_check:
 
     # --------------------------------------------------------------- proses
     with right:
+        if go and uploaded and is_identification_request(caption):
+            # Tajassus: permintaan identifikasi ditolak sebelum media dikirim ke server
+            st.warning(IDENTIFICATION_REFUSAL)
+            st.stop()
         if go and uploaded:
             with st.status("Memeriksa media…", expanded=True) as status:
                 st.write("Mengirim media ke server analisis")

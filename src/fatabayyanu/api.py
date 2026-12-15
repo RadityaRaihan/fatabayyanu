@@ -12,9 +12,9 @@ from fastapi.concurrency import run_in_threadpool
 
 from fatabayyanu import __version__
 from fatabayyanu.config import Settings, get_settings
-from fatabayyanu.core.messages_id import ABOUT_TABAYYUN, PRIVACY_POLICY
+from fatabayyanu.core.messages_id import ABOUT_TABAYYUN, IDENTIFICATION_REFUSAL, PRIVACY_POLICY
 from fatabayyanu.core.pipeline import AnalysisPipeline
-from fatabayyanu.privacy.guards import ConsentRequiredError, RateLimiter
+from fatabayyanu.privacy.guards import ConsentRequiredError, RateLimiter, is_identification_request
 from fatabayyanu.schemas import AnalysisReport, ReviewRequest, ReviewTicket
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -85,6 +85,8 @@ def create_app(pipeline: AnalysisPipeline | None = None, settings: Settings | No
     ):
         if not consent:
             raise HTTPException(status_code=403, detail="Persetujuan kebijakan privasi diperlukan (consent=true).")
+        if caption and is_identification_request(caption):
+            raise HTTPException(status_code=422, detail=IDENTIFICATION_REFUSAL)
         if not limiter.allow(user_ref or "anon"):
             raise HTTPException(status_code=429, detail="Terlalu banyak permintaan. Coba lagi dalam 1 menit.")
         data = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)

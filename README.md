@@ -1,10 +1,12 @@
-# 🔎 Fatabayyanu — Bot Verifikasi Deepfake Berbasis Tabayyun
+# 🔎 Fatabayyanu — Aplikasi Web Verifikasi Deepfake Berbasis Tabayyun
 
 > *"Periksa dulu, baru sebarkan."* — terinspirasi QS. Al-Hujurat: 6 (فَتَبَيَّنُوا)
 
-Fatabayyanu adalah bot verifikasi interaktif (**Telegram** + **Web**) yang membantu masyarakat memeriksa indikasi **deepfake wajah, kloning suara, dan gambar buatan AI** sebelum menyebarkannya. Fokusnya adalah mencegah fitnah, namimah, dan pembunuhan karakter terhadap tokoh dakwah maupun masyarakat umum (*Hifz al-'Irdh*).
+Fatabayyanu adalah aplikasi **web** verifikasi interaktif yang membantu masyarakat memeriksa indikasi **deepfake wajah, kloning suara, dan gambar buatan AI** sebelum menyebarkannya. Fokusnya adalah mencegah fitnah, namimah, dan pembunuhan karakter terhadap tokoh dakwah maupun masyarakat umum (*Hifz al-'Irdh*).
 
 Tugas Besar Mata Kuliah **ICT dan Islam**, Program Studi Teknik Informatika, Topik C.
+
+**Coba langsung:** https://fatabayyanu.streamlit.app/
 
 ## ✨ Fitur
 
@@ -16,16 +18,16 @@ Tugas Besar Mata Kuliah **ICT dan Islam**, Program Studi Teknik Informatika, Top
 | 🧾 Metadata forensik | SHA-256, perceptual hash, EXIF/XMP, jejak software edit, penanda AI generatif, manifest C2PA |
 | 🔗 Penelusuran fakta | Tautan reverse image search, TurnBackHoax, CekFakta, Komdigi, Google Fact Check (API opsional) |
 | ⚖️ **Tabayyun Engine** | Fusi skor → kalibrasi → **tiga tingkat verdict**, tanpa vonis mutlak |
-| 🤲 Anti-namimah | Nudge menahan diri; tidak ada tombol share untuk konten berindikasi |
-| 🔒 Privasi | Persetujuan wajib, media dihapus otomatis, ID pengguna di-hash, tanpa face recognition, hak hapus data |
-| 🙋 Human-in-the-loop | Tombol "Ajukan tinjauan manual" |
+| 🤲 Anti-namimah | Nudge menahan diri; teks untuk dibagikan hanya muncul bila tidak ditemukan indikasi |
+| 🔒 Privasi | Persetujuan wajib, media dihapus otomatis, ID sesi di-hash, tanpa face recognition, permintaan identifikasi ("siapa orang ini?") ditolak |
+| 🙋 Human-in-the-loop | Tombol "Minta tinjauan manusia" |
 
 ## 🏗️ Arsitektur
 
 ```mermaid
 flowchart LR
-    U[Pengguna] --> TG[Bot Telegram] & WEB[Web Streamlit]
-    TG & WEB -->|HTTP multipart| API[FastAPI /v1/analyze]
+    U[Pengguna] --> WEB[Web Streamlit]
+    WEB -->|HTTP multipart| API[FastAPI /v1/analyze]
     API --> G{Consent &<br/>rate limit}
     G --> R[Media Router]
     R -->|foto| I[Wajah Deepfake · Gambar AI · ELA]
@@ -57,7 +59,7 @@ src/fatabayyanu/
   analyzers/              image, audio, video, metadata, factcheck
   privacy/                ttl_storage, guards (consent, hash, anti-identifikasi, rate limit)
   persistence.py          audit log SQLite
-  channels/               telegram_bot, web_app, formatting
+  channels/               web_app; telegram_bot + formatting (eksperimental, lihat catatan di bawah)
 evaluation/               evaluate, calibrate, metrics, bias_audit
 tests/                    unit + integration
 ```
@@ -73,19 +75,18 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 # atau: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 pip install -e .
-copy .env.example .env    # lalu isi FTB_TELEGRAM_TOKEN dari @BotFather
+copy .env.example .env    # lalu isi FTB_USER_HASH_SECRET dengan string acak
 ```
 
 ffmpeg tidak perlu dipasang manual karena sudah dibundel oleh `imageio-ffmpeg`.
 
 ## ▶️ Menjalankan
 
-Buka tiga terminal (semuanya dengan venv aktif):
+Buka dua terminal (keduanya dengan venv aktif):
 
 ```powershell
 python -m fatabayyanu.api                                   # 1. API → http://127.0.0.1:8000/docs
-python -m fatabayyanu.channels.telegram_bot                 # 2. Bot Telegram
-streamlit run src/fatabayyanu/channels/web_app.py           # 3. Web → http://localhost:8501
+streamlit run src/fatabayyanu/channels/web_app.py           # 2. Web → http://localhost:8501
 ```
 
 Saat pertama kali dijalankan, model diunduh dari Hugging Face (±1 GB) dan disimpan di cache.
@@ -105,9 +106,9 @@ Demo online: https://fatabayyanu.streamlit.app/
    - isi **Secrets** dengan `FTB_USER_HASH_SECRET = "<string acak panjang>"`.
 4. Klik **Deploy**. Build pertama memasang torch versi CPU dan mengunduh model, jadi butuh beberapa menit.
 
-Streamlit Cloud hanya membuka web, jadi bot Telegram tetap dijalankan dari mesin lain bersama API-nya.
-
 Folder `deploy/huggingface/` berisi image Docker satu container (API + web, port 7860) untuk host berbasis Docker. Docker Space di Hugging Face butuh langganan PRO.
+
+**Catatan kanal Telegram.** Repo ini juga memuat kode bot Telegram (`channels/telegram_bot.py`) yang memakai API yang sama. Bot ini **tidak** termasuk purwarupa yang didemokan dan dievaluasi, karena belum diuji dengan token asli. Prototipe resmi kami adalah aplikasi web.
 
 ## 📡 API
 
