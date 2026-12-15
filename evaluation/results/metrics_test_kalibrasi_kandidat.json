@@ -1,0 +1,100 @@
+{
+  "calibration": {
+    "temperature": 12.4926,
+    "tau_low": 0.3236,
+    "tau_high": 0.54,
+    "c_fp": 3.0,
+    "c_fn": 1.0,
+    "target_recall": 0.9,
+    "n": 796,
+    "source": "evaluation/results/predictions_val_combined.csv"
+  },
+  "image": {
+    "ambang_kalibrasi": {
+      "n": 400,
+      "n_real": 200,
+      "n_fake": 200,
+      "roc_auc": 0.633,
+      "eer": 0.4125,
+      "ece": 0.1054,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.5825,
+        "precision": 0.6701,
+        "recall": 0.325,
+        "f1": 0.4377,
+        "fpr": 0.16,
+        "fnr": 0.675,
+        "tp": 65,
+        "fp": 32,
+        "tn": 168,
+        "fn": 135
+      },
+      "at_tau_high": {
+        "threshold": 0.54,
+        "accuracy": 0.5375,
+        "precision": 0.6316,
+        "recall": 0.18,
+        "f1": 0.2802,
+        "fpr": 0.105,
+        "fnr": 0.82,
+        "tp": 36,
+        "fp": 21,
+        "tn": 179,
+        "fn": 164
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.105,
+        "real_yellow_rate": 0.475,
+        "real_green_rate": 0.42,
+        "fake_red_rate": 0.18,
+        "fake_yellow_rate": 0.625,
+        "fake_green_missed_rate": 0.195
+      }
+    }
+  },
+  "audio": {
+    "ambang_kalibrasi": {
+      "n": 397,
+      "n_real": 200,
+      "n_fake": 197,
+      "roc_auc": 0.8487,
+      "eer": 0.1969,
+      "ece": 0.1365,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.7078,
+        "precision": 1.0,
+        "recall": 0.4112,
+        "f1": 0.5827,
+        "fpr": 0.0,
+        "fnr": 0.5888,
+        "tp": 81,
+        "fp": 0,
+        "tn": 200,
+        "fn": 116
+      },
+      "at_tau_high": {
+        "threshold": 0.54,
+        "accuracy": 0.7003,
+        "precision": 1.0,
+        "recall": 0.3959,
+        "f1": 0.5673,
+        "fpr": 0.0,
+        "fnr": 0.6041,
+        "tp": 78,
+        "fp": 0,
+        "tn": 200,
+        "fn": 119
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.0,
+        "real_yellow_rate": 1.0,
+        "real_green_rate": 0.0,
+        "fake_red_rate": 0.3959,
+        "fake_yellow_rate": 0.6041,
+        "fake_green_missed_rate": 0.0
+      }
+    }
+  }
+}

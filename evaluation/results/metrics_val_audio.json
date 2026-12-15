@@ -1,0 +1,99 @@
+{
+  "split": "val",
+  "modality": "audio",
+  "robustness": null,
+  "models": "face=prithivMLmods/Deep-Fake-Detector-v2-Model;synthetic=Organika/sdxl-detector;audio=abhishtagatya/wav2vec2-base-960h-itw-deepfake",
+  "temperature": 1.0,
+  "tau_low": 0.35,
+  "tau_high": 0.8,
+  "n_total": 400,
+  "n_not_analyzable": 4,
+  "latency_ms_mean": 199.0,
+  "latency_ms_p95": 280.6,
+  "fused": {
+    "n": 396,
+    "n_real": 200,
+    "n_fake": 196,
+    "roc_auc": 0.8382,
+    "eer": 0.1974,
+    "ece": 0.2985,
+    "at_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.697,
+      "precision": 0.975,
+      "recall": 0.398,
+      "f1": 0.5652,
+      "fpr": 0.01,
+      "fnr": 0.602,
+      "tp": 78,
+      "fp": 2,
+      "tn": 198,
+      "fn": 118
+    },
+    "at_tau_high": {
+      "threshold": 0.8,
+      "accuracy": 0.6944,
+      "precision": 0.9747,
+      "recall": 0.3929,
+      "f1": 0.56,
+      "fpr": 0.01,
+      "fnr": 0.6071,
+      "tp": 77,
+      "fp": 2,
+      "tn": 198,
+      "fn": 119
+    },
+    "tabayyun_levels": {
+      "real_red_false_accusation_rate": 0.01,
+      "real_yellow_rate": 0.0,
+      "real_green_rate": 0.99,
+      "fake_red_rate": 0.3929,
+      "fake_yellow_rate": 0.0051,
+      "fake_green_missed_rate": 0.602
+    }
+  },
+  "per_module": {
+    "Detektor Suara Sintetis (Voice Clone)": {
+      "n": 396,
+      "n_real": 200,
+      "n_fake": 196,
+      "roc_auc": 0.8382,
+      "eer": 0.1974,
+      "ece": 0.2985,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.697,
+        "precision": 0.975,
+        "recall": 0.398,
+        "f1": 0.5652,
+        "fpr": 0.01,
+        "fnr": 0.602,
+        "tp": 78,
+        "fp": 2,
+        "tn": 198,
+        "fn": 118
+      },
+      "at_tau_high": {
+        "threshold": 0.8,
+        "accuracy": 0.6944,
+        "precision": 0.9747,
+        "recall": 0.3929,
+        "f1": 0.56,
+        "fpr": 0.01,
+        "fnr": 0.6071,
+        "tp": 77,
+        "fp": 2,
+        "tn": 198,
+        "fn": 119
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.01,
+        "real_yellow_rate": 0.0,
+        "real_green_rate": 0.99,
+        "fake_red_rate": 0.3929,
+        "fake_yellow_rate": 0.0051,
+        "fake_green_missed_rate": 0.602
+      }
+    }
+  }
+}

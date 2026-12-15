@@ -1,0 +1,183 @@
+{
+  "split": "val",
+  "modality": "image",
+  "robustness": null,
+  "models": "face=prithivMLmods/Deep-Fake-Detector-v2-Model;synthetic=Organika/sdxl-detector;audio=abhishtagatya/wav2vec2-base-960h-itw-deepfake",
+  "temperature": 1.0,
+  "tau_low": 0.35,
+  "tau_high": 0.8,
+  "n_total": 400,
+  "n_not_analyzable": 0,
+  "latency_ms_mean": 125.0,
+  "latency_ms_p95": 271.4,
+  "fused": {
+    "n": 400,
+    "n_real": 200,
+    "n_fake": 200,
+    "roc_auc": 0.6347,
+    "eer": 0.4175,
+    "ece": 0.3279,
+    "at_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.6025,
+      "precision": 0.7253,
+      "recall": 0.33,
+      "f1": 0.4536,
+      "fpr": 0.125,
+      "fnr": 0.67,
+      "tp": 66,
+      "fp": 25,
+      "tn": 175,
+      "fn": 134
+    },
+    "at_tau_high": {
+      "threshold": 0.8,
+      "accuracy": 0.58,
+      "precision": 0.7424,
+      "recall": 0.245,
+      "f1": 0.3684,
+      "fpr": 0.085,
+      "fnr": 0.755,
+      "tp": 49,
+      "fp": 17,
+      "tn": 183,
+      "fn": 151
+    },
+    "tabayyun_levels": {
+      "real_red_false_accusation_rate": 0.085,
+      "real_yellow_rate": 0.095,
+      "real_green_rate": 0.82,
+      "fake_red_rate": 0.245,
+      "fake_yellow_rate": 0.125,
+      "fake_green_missed_rate": 0.63
+    }
+  },
+  "per_module": {
+    "Detektor Wajah Deepfake": {
+      "n": 49,
+      "n_real": 34,
+      "n_fake": 15,
+      "roc_auc": 0.5922,
+      "eer": 0.4059,
+      "ece": 0.3137,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.3265,
+        "precision": 0.3125,
+        "recall": 1.0,
+        "f1": 0.4762,
+        "fpr": 0.9706,
+        "fnr": 0.0,
+        "tp": 15,
+        "fp": 33,
+        "tn": 1,
+        "fn": 0
+      },
+      "at_tau_high": {
+        "threshold": 0.8,
+        "accuracy": 0.7143,
+        "precision": 1.0,
+        "recall": 0.0667,
+        "f1": 0.125,
+        "fpr": 0.0,
+        "fnr": 0.9333,
+        "tp": 1,
+        "fp": 0,
+        "tn": 34,
+        "fn": 14
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.0,
+        "real_yellow_rate": 1.0,
+        "real_green_rate": 0.0,
+        "fake_red_rate": 0.0667,
+        "fake_yellow_rate": 0.9333,
+        "fake_green_missed_rate": 0.0
+      }
+    },
+    "Detektor Gambar Buatan AI": {
+      "n": 400,
+      "n_real": 200,
+      "n_fake": 200,
+      "roc_auc": 0.6796,
+      "eer": 0.3475,
+      "ece": 0.361,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.6025,
+        "precision": 0.7253,
+        "recall": 0.33,
+        "f1": 0.4536,
+        "fpr": 0.125,
+        "fnr": 0.67,
+        "tp": 66,
+        "fp": 25,
+        "tn": 175,
+        "fn": 134
+      },
+      "at_tau_high": {
+        "threshold": 0.8,
+        "accuracy": 0.58,
+        "precision": 0.7222,
+        "recall": 0.26,
+        "f1": 0.3824,
+        "fpr": 0.1,
+        "fnr": 0.74,
+        "tp": 52,
+        "fp": 20,
+        "tn": 180,
+        "fn": 148
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.1,
+        "real_yellow_rate": 0.04,
+        "real_green_rate": 0.86,
+        "fake_red_rate": 0.26,
+        "fake_yellow_rate": 0.095,
+        "fake_green_missed_rate": 0.645
+      }
+    },
+    "Error Level Analysis (ELA)": {
+      "n": 400,
+      "n_real": 200,
+      "n_fake": 200,
+      "roc_auc": 0.5857,
+      "eer": 0.4375,
+      "ece": 0.3881,
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.495,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.01,
+        "fnr": 1.0,
+        "tp": 0,
+        "fp": 2,
+        "tn": 198,
+        "fn": 200
+      },
+      "at_tau_high": {
+        "threshold": 0.8,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "fnr": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 200,
+        "fn": 200
+      },
+      "tabayyun_levels": {
+        "real_red_false_accusation_rate": 0.0,
+        "real_yellow_rate": 0.02,
+        "real_green_rate": 0.98,
+        "fake_red_rate": 0.0,
+        "fake_yellow_rate": 0.025,
+        "fake_green_missed_rate": 0.975
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  16%|#6        | 33/200 [00:00<00:00, 267.87it/s]Loading weights:  32%|###1      | 63/200 [00:00<00:00, 253.28it/s]Loading weights:  48%|####8     | 96/200 [00:00<00:00, 274.53it/s]Loading weights:  62%|######2   | 124/200 [00:00<00:00, 181.21it/s]Loading weights:  78%|#######7  | 155/200 [00:00<00:00, 208.82it/s]Loading weights: 100%|##########| 200/200 [00:00<00:00, 271.62it/s]
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  25%|##4       | 106/425 [00:00<00:00, 958.35it/s]Loading weights:  48%|####7     | 202/425 [00:00<00:00, 827.54it/s]Loading weights:  67%|######7   | 286/425 [00:00<00:00, 766.64it/s]Loading weights:  86%|########5 | 364/425 [00:00<00:00, 737.08it/s]Loading weights: 100%|##########| 425/425 [00:00<00:00, 552.21it/s]
+Loading weights:   0%|          | 0/215 [00:00<?, ?it/s]Loading weights:  14%|#3        | 30/215 [00:00<00:00, 270.03it/s]Loading weights:  27%|##6       | 58/215 [00:00<00:00, 190.05it/s]Loading weights:  43%|####3     | 93/215 [00:00<00:00, 237.92it/s]Loading weights:  64%|######4   | 138/215 [00:00<00:00, 298.02it/s]Loading weights:  79%|#######9  | 170/215 [00:00<00:00, 293.55it/s]Loading weights:  93%|#########3| 201/215 [00:00<00:00, 276.55it/s]Loading weights: 100%|##########| 215/215 [00:00<00:00, 286.07it/s]
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+Status model: {'face': 'ok', 'synthetic': 'ok', 'audio': 'ok'}
+[25/400] Real_0176.jpg -> tidak_ditemukan_indikasi (0.2812)
+[50/400] Real_0394.jpg -> tidak_ditemukan_indikasi (0.0002)
+[75/400] Real_0628.jpg -> meragukan_perlu_tabayyun (0.3622)
+[100/400] Real_0914.jpg -> tidak_ditemukan_indikasi (0.0)
+[125/400] Real_1052.jpg -> indikasi_kuat_manipulasi (0.985)
+[150/400] Real_1204.jpg -> meragukan_perlu_tabayyun (0.3903)
+[175/400] Real_1492.jpg -> tidak_ditemukan_indikasi (0.0001)
+[200/400] Real_1746.jpg -> tidak_ditemukan_indikasi (0.0001)
+[225/400] ADM_1415.jpg -> tidak_ditemukan_indikasi (0.0)
+[250/400] BigGAN_0969.jpg -> tidak_ditemukan_indikasi (0.0)
+[275/400] GLIDE_1027.jpg -> indikasi_kuat_manipulasi (0.9943)
+[300/400] Midjourney_0441.jpg -> tidak_ditemukan_indikasi (0.0063)
+[325/400] SD15_0709.jpg -> tidak_ditemukan_indikasi (0.007)
+[350/400] VQDM_0123.jpg -> tidak_ditemukan_indikasi (0.174)
+[375/400] Wukong_0209.jpg -> tidak_ditemukan_indikasi (0.1847)
+[400/400] Wukong_1735.jpg -> indikasi_kuat_manipulasi (0.8025)
+{
+  "n": 400,
+  "n_real": 200,
+  "n_fake": 200,
+  "roc_auc": 0.6347,
+  "eer": 0.4175,
+  "ece": 0.3279,
+  "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.6025,
+    "precision": 0.7253,
+    "recall": 0.33,
+    "f1": 0.4536,
+    "fpr": 0.125,
+    "fnr": 0.67,
+    "tp": 66,
+    "fp": 25,
+    "tn": 175,
+    "fn": 134
+  },
+  "at_tau_high": {
+    "threshold": 0.8,
+    "accuracy": 0.58,
+    "precision": 0.7424,
+    "recall": 0.245,
+    "f1": 0.3684,
+    "fpr": 0.085,
+    "fnr": 0.755,
+    "tp": 49,
+    "fp": 17,
+    "tn": 183,
+    "fn": 151
+  },
+  "tabayyun_levels": {
+    "real_red_false_accusation_rate": 0.085,
+    "real_yellow_rate": 0.095,
+    "real_green_rate": 0.82,
+    "fake_red_rate": 0.245,
+    "fake_yellow_rate": 0.125,
+    "fake_green_missed_rate": 0.63
+  }
+}
+
+Hasil tersimpan di C:\Users\user\Documents\sains data\fatabayyanu\evaluation\results
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  66%|######6   | 133/200 [00:00<00:00, 1235.44it/s]Loading weights: 100%|##########| 200/200 [00:00<00:00, 1362.72it/s]
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  67%|######7   | 286/425 [00:00<00:00, 2842.98it/s]Loading weights: 100%|##########| 425/425 [00:00<00:00, 2311.16it/s]
+Loading weights:   0%|          | 0/215 [00:00<?, ?it/s]Loading weights:  55%|#####5    | 119/215 [00:00<00:00, 1175.03it/s]Loading weights: 100%|##########| 215/215 [00:00<00:00, 1272.38it/s]
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+Status model: {'face': 'ok', 'synthetic': 'ok', 'audio': 'ok'}
+[25/400] LA_E_2023260.flac -> tidak_ditemukan_indikasi (0.0042)
+[50/400] LA_E_3293534.flac -> tidak_ditemukan_indikasi (0.0041)
+[75/400] LA_E_4201007.flac -> tidak_ditemukan_indikasi (0.0041)
+[100/400] LA_E_5600714.flac -> tidak_ditemukan_indikasi (0.0041)
+[125/400] LA_E_6486500.flac -> tidak_ditemukan_indikasi (0.0042)
+[150/400] LA_E_7482442.flac -> tidak_ditemukan_indikasi (0.0043)
+[175/400] LA_E_8785597.flac -> tidak_ditemukan_indikasi (0.0042)
+[200/400] LA_E_9992168.flac -> tidak_ditemukan_indikasi (0.0042)
+[225/400] LA_E_2407835.flac -> tidak_ditemukan_indikasi (0.127)
+[250/400] LA_E_3231034.flac -> tidak_ditemukan_indikasi (0.0052)
+[275/400] LA_E_4089382.flac -> indikasi_kuat_manipulasi (0.9962)
+[300/400] LA_E_5304814.flac -> indikasi_kuat_manipulasi (0.996)
+[325/400] LA_E_6538197.flac -> indikasi_kuat_manipulasi (0.9962)
+[350/400] LA_E_7520108.flac -> tidak_ditemukan_indikasi (0.0043)
+[375/400] LA_E_8630072.flac -> tidak_ditemukan_indikasi (0.0042)
+[400/400] LA_E_9955549.flac -> tidak_ditemukan_indikasi (0.0042)
+{
+  "n": 396,
+  "n_real": 200,
+  "n_fake": 196,
+  "roc_auc": 0.8382,
+  "eer": 0.1974,
+  "ece": 0.2985,
+  "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.697,
+    "precision": 0.975,
+    "recall": 0.398,
+    "f1": 0.5652,
+    "fpr": 0.01,
+    "fnr": 0.602,
+    "tp": 78,
+    "fp": 2,
+    "tn": 198,
+    "fn": 118
+  },
+  "at_tau_high": {
+    "threshold": 0.8,
+    "accuracy": 0.6944,
+    "precision": 0.9747,
+    "recall": 0.3929,
+    "f1": 0.56,
+    "fpr": 0.01,
+    "fnr": 0.6071,
+    "tp": 77,
+    "fp": 2,
+    "tn": 198,
+    "fn": 119
+  },
+  "tabayyun_levels": {
+    "real_red_false_accusation_rate": 0.01,
+    "real_yellow_rate": 0.0,
+    "real_green_rate": 0.99,
+    "fake_red_rate": 0.3929,
+    "fake_yellow_rate": 0.0051,
+    "fake_green_missed_rate": 0.602
+  }
+}
+
+Hasil tersimpan di C:\Users\user\Documents\sains data\fatabayyanu\evaluation\results

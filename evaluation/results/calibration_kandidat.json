@@ -1,0 +1,10 @@
+{
+  "temperature": 12.4926,
+  "tau_low": 0.3236,
+  "tau_high": 0.54,
+  "c_fp": 3.0,
+  "c_fn": 1.0,
+  "target_recall": 0.9,
+  "n": 796,
+  "source": "evaluation/results/predictions_val_combined.csv"
+}

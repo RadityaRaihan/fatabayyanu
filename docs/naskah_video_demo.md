@@ -162,13 +162,13 @@ Tunggu sampai baris status menampilkan empat titik hijau: Server siap, Detektor 
 
 ### Segmen 7: Evaluasi dan keterbatasan (7:10–7:55) · Slide/grafik · **Radit**
 
-> Kami menguji sistem pada [ISI nama dataset dan jumlah sampel]. Hasilnya: [ISI AUC/EER/F1 per modalitas dari `evaluation/results/`]. Tingkat salah tuduh media asli sebagai indikasi kuat sebesar [ISI].
-> Setelah media dikompres seperti di WhatsApp, performanya [ISI hasil uji robustness].
+> Kami menguji sistem pada dua dataset publik: 400 citra dari Tiny-GenImage dan 400 rekaman dari ASVspoof 2019. Untuk suara, ROC-AUC-nya 0,85 dan tidak ada satu pun suara asli yang dituduh palsu. Untuk citra, hasilnya masih lemah: ROC-AUC 0,63, dan 12 persen foto asli diberi indikasi kuat.
+> Setelah media dikompres seperti di WhatsApp, detektor suara tetap cukup baik, tetapi detektor citra turun ke tingkat menebak acak. Ini kami tulis apa adanya sebagai keterbatasan terbesar sistem.
 > Kode kami diuji dengan 79 unit dan integration test.
 >
 > Keterbatasannya: detektor bisa tertinggal oleh teknik deepfake baru; tangkapan layar atau wajah yang terlalu kecil tidak bisa dinilai dengan baik; dan sistem ini tidak memeriksa kebenaran narasi. Karena itu hasilnya selalu disebut *indikasi*, bukan vonis.
 
-*Visual:* grafik ROC dan confusion matrix dari `evaluation/results/`. Jika evaluasi belum dijalankan, **hapus kalimat angka**. Jangan menampilkan grafik kosong atau angka karangan.
+*Visual:* `evaluation/results/roc_test_gabungan.png` dan Tabel III laporan (sebelum/sesudah kompresi WhatsApp).
 
 ---
 

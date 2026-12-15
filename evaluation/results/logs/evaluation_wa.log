@@ -1,0 +1,130 @@
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  14%|#3        | 27/200 [00:00<00:00, 269.30it/s]Loading weights:  34%|###4      | 68/200 [00:00<00:00, 348.48it/s]Loading weights: 100%|##########| 200/200 [00:00<00:00, 934.62it/s]
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  26%|##6       | 112/425 [00:00<00:00, 1119.48it/s]Loading weights:  53%|#####2    | 224/425 [00:00<00:00, 926.12it/s] Loading weights: 100%|##########| 425/425 [00:00<00:00, 1712.89it/s]
+Loading weights:   0%|          | 0/215 [00:00<?, ?it/s]Loading weights:  18%|#8        | 39/215 [00:00<00:00, 385.73it/s]Loading weights: 100%|##########| 215/215 [00:00<00:00, 1098.84it/s]
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+Status model: {'face': 'ok', 'synthetic': 'ok', 'audio': 'ok'}
+[25/400] Real_0252.jpg -> indikasi_kuat_manipulasi (0.997)
+[50/400] Real_0460.jpg -> indikasi_kuat_manipulasi (0.9987)
+[75/400] Real_0662.jpg -> tidak_ditemukan_indikasi (0.0091)
+[100/400] Real_0836.jpg -> meragukan_perlu_tabayyun (0.4128)
+[125/400] Real_1080.jpg -> tidak_ditemukan_indikasi (0.0)
+[150/400] Real_1314.jpg -> tidak_ditemukan_indikasi (0.0027)
+[175/400] Real_1558.jpg -> tidak_ditemukan_indikasi (0.0527)
+[200/400] Real_1748.jpg -> indikasi_kuat_manipulasi (0.9931)
+[225/400] ADM_1555.jpg -> tidak_ditemukan_indikasi (0.0)
+[250/400] BigGAN_1333.jpg -> tidak_ditemukan_indikasi (0.0133)
+[275/400] GLIDE_1237.jpg -> tidak_ditemukan_indikasi (0.341)
+[300/400] Midjourney_0735.jpg -> indikasi_kuat_manipulasi (0.8125)
+[325/400] SD15_0639.jpg -> indikasi_kuat_manipulasi (0.9979)
+[350/400] VQDM_0235.jpg -> indikasi_kuat_manipulasi (0.8807)
+[375/400] Wukong_0083.jpg -> tidak_ditemukan_indikasi (0.3279)
+[400/400] Wukong_1749.jpg -> indikasi_kuat_manipulasi (0.9999)
+{
+  "n": 400,
+  "n_real": 200,
+  "n_fake": 200,
+  "roc_auc": 0.503,
+  "eer": 0.5075,
+  "ece": 0.3865,
+  "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.535,
+    "precision": 0.5493,
+    "recall": 0.39,
+    "f1": 0.4561,
+    "fpr": 0.32,
+    "fnr": 0.61,
+    "tp": 78,
+    "fp": 64,
+    "tn": 136,
+    "fn": 122
+  },
+  "at_tau_high": {
+    "threshold": 0.8,
+    "accuracy": 0.52,
+    "precision": 0.5377,
+    "recall": 0.285,
+    "f1": 0.3725,
+    "fpr": 0.245,
+    "fnr": 0.715,
+    "tp": 57,
+    "fp": 49,
+    "tn": 151,
+    "fn": 143
+  },
+  "tabayyun_levels": {
+    "real_red_false_accusation_rate": 0.245,
+    "real_yellow_rate": 0.14,
+    "real_green_rate": 0.615,
+    "fake_red_rate": 0.285,
+    "fake_yellow_rate": 0.135,
+    "fake_green_missed_rate": 0.58
+  }
+}
+
+Hasil tersimpan di C:\Users\user\Documents\sains data\fatabayyanu\evaluation\results
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  25%|##5       | 50/200 [00:00<00:00, 473.96it/s]Loading weights: 100%|##########| 200/200 [00:00<00:00, 1117.82it/s]
+Loading weights:   0%|          | 0/425 [00:00<?, ?it/s]Loading weights:  30%|##9       | 127/425 [00:00<00:00, 1257.47it/s]Loading weights:  76%|#######5  | 322/425 [00:00<00:00, 1655.30it/s]Loading weights: 100%|##########| 425/425 [00:00<00:00, 2070.01it/s]
+Loading weights:   0%|          | 0/215 [00:00<?, ?it/s]Loading weights:  27%|##6       | 57/215 [00:00<00:00, 556.15it/s]Loading weights: 100%|##########| 215/215 [00:00<00:00, 1117.51it/s]
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+Status model: {'face': 'ok', 'synthetic': 'ok', 'audio': 'ok'}
+[25/400] LA_E_1930996.flac -> tidak_ditemukan_indikasi (0.0059)
+[50/400] LA_E_3003169.flac -> tidak_ditemukan_indikasi (0.0042)
+[75/400] LA_E_3941995.flac -> tidak_ditemukan_indikasi (0.0042)
+[100/400] LA_E_5172928.flac -> tidak_ditemukan_indikasi (0.0042)
+[125/400] LA_E_6118088.flac -> tidak_ditemukan_indikasi (0.0042)
+[150/400] LA_E_7318739.flac -> tidak_ditemukan_indikasi (0.0042)
+[175/400] LA_E_8863893.flac -> tidak_ditemukan_indikasi (0.0042)
+[200/400] LA_E_9978709.flac -> tidak_ditemukan_indikasi (0.0043)
+[225/400] LA_E_2252999.flac -> indikasi_kuat_manipulasi (0.9959)
+[250/400] LA_E_3321183.flac -> tidak_ditemukan_indikasi (0.0047)
+[275/400] LA_E_4775318.flac -> tidak_ditemukan_indikasi (0.0044)
+[300/400] LA_E_5578271.flac -> indikasi_kuat_manipulasi (0.996)
+[325/400] LA_E_6530903.flac -> tidak_ditemukan_indikasi (0.0042)
+[350/400] LA_E_7429227.flac -> indikasi_kuat_manipulasi (0.9959)
+[375/400] LA_E_8366343.flac -> tidak_ditemukan_indikasi (0.0043)
+[400/400] LA_E_9852029.flac -> tidak_ditemukan_indikasi (0.0044)
+{
+  "n": 397,
+  "n_real": 200,
+  "n_fake": 197,
+  "roc_auc": 0.8355,
+  "eer": 0.2216,
+  "ece": 0.2594,
+  "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.7254,
+    "precision": 0.9,
+    "recall": 0.5025,
+    "f1": 0.645,
+    "fpr": 0.055,
+    "fnr": 0.4975,
+    "tp": 99,
+    "fp": 11,
+    "tn": 189,
+    "fn": 98
+  },
+  "at_tau_high": {
+    "threshold": 0.8,
+    "accuracy": 0.7254,
+    "precision": 0.9074,
+    "recall": 0.4975,
+    "f1": 0.6426,
+    "fpr": 0.05,
+    "fnr": 0.5025,
+    "tp": 98,
+    "fp": 10,
+    "tn": 190,
+    "fn": 99
+  },
+  "tabayyun_levels": {
+    "real_red_false_accusation_rate": 0.05,
+    "real_yellow_rate": 0.005,
+    "real_green_rate": 0.945,
+    "fake_red_rate": 0.4975,
+    "fake_yellow_rate": 0.0152,
+    "fake_green_missed_rate": 0.4873
+  }
+}
+
+Hasil tersimpan di C:\Users\user\Documents\sains data\fatabayyanu\evaluation\results
