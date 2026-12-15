@@ -170,10 +170,9 @@ Lihat [ETHICS.md](ETHICS.md) untuk landasan dalil dan **traceability matrix** (d
 
 | Nama | Peran |
 |---|---|
-| [isi] | Project Leader & Sharia Compliance Analyst |
-| [isi] | Lead Software Engineer / AI Developer |
-| [isi] | Data Engineer & QA |
-| [isi] | UI/UX & Technical Writer |
+| [Raditya Raihan] | Project Leader & Sharia Compliance Analyst |
+| [Raihan Alfarizi | Lead Software Engineer / AI Developer |
+| [Raflhy Nur Ramadhan | Data Engineer , QA & UI/UX |
 
 ## 📜 Lisensi & Atribusi
 
